@@ -1,5 +1,5 @@
 {% set name = "esa-climate-toolbox" %}
-{% set version = "1.7.2" %}
+{% set version = "1.8" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/esa-cci/esa-climate-toolbox/archive/v{{ version }}.tar.gz
-  sha256: d8048556171d47f2fd576fcb0a9475f5b5f8e2e64db5fe99f41808bde8f69ea2
+  sha256: 498ed751fee24127874ebf4d86951978efb59b8c95ac7dbbebe6b4b99f4f8801
 
 build:
   noarch: python
@@ -20,7 +20,7 @@ requirements:
     - pip
     - setuptools
   run:
-    - python >={{ python_min }}
+    - python >={{ python_min }},<3.15    
     # Required
     - cartopy
     - cftime
@@ -29,14 +29,16 @@ requirements:
     - matplotlib-base
     - numba >0.35
     - numcodecs
-    - numpy
+    - numpy >=2
     - pandas <3
+    - pillow >=9
     - pyproj
     - python-dateutil
+    - scikit-learn
     - shapely
     - simplekml
     - six
-    - xarray
+    - xarray <2026.04
     - xcube >=1.12.0
     - xcube-cci >=0.13
     - zarr <3
